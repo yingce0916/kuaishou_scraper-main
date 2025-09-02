@@ -1,0 +1,41 @@
+2025/09/02-13:19:46.706 6dc8 Reusing MANIFEST D:\9999999\kuaishou_scraper-main\my-profile\Default\Session Storage/MANIFEST-000001
+2025/09/02-13:19:46.745 6dc8 Recovering log #56
+2025/09/02-13:19:46.772 6dc8 Reusing old log D:\9999999\kuaishou_scraper-main\my-profile\Default\Session Storage/000056.log 
+2025/09/02-13:33:02.545 443c Level-0 table #60: started
+2025/09/02-13:33:02.551 443c Level-0 table #60: 10974 bytes OK
+2025/09/02-13:33:02.554 443c Delete type=0 #56
+2025/09/02-13:46:20.036 443c Level-0 table #62: started
+2025/09/02-13:46:20.052 443c Level-0 table #62: 10515 bytes OK
+2025/09/02-13:46:20.056 443c Delete type=0 #59
+2025/09/02-13:46:20.057 443c Compacting 4@0 + 1@1 files
+2025/09/02-13:46:20.074 443c Generated table #63@0: 247 keys, 5527 bytes
+2025/09/02-13:46:20.075 443c Compacted 4@0 + 1@1 files => 5527 bytes
+2025/09/02-13:46:20.077 443c compacted to: files[ 0 1 0 0 0 0 0 ]
+2025/09/02-13:46:20.079 443c Delete type=2 #53
+2025/09/02-13:46:20.079 443c Delete type=2 #55
+2025/09/02-13:46:20.079 443c Delete type=2 #57
+2025/09/02-13:46:20.079 443c Delete type=2 #60
+2025/09/02-13:46:20.080 443c Delete type=2 #62
+2025/09/02-13:59:02.570 443c Level-0 table #65: started
+2025/09/02-13:59:02.587 443c Level-0 table #65: 10495 bytes OK
+2025/09/02-13:59:02.589 443c Delete type=0 #61
+2025/09/02-14:12:55.934 443c Level-0 table #67: started
+2025/09/02-14:12:55.941 443c Level-0 table #67: 10685 bytes OK
+2025/09/02-14:12:55.942 443c Delete type=0 #64
+2025/09/02-14:25:35.956 443c Level-0 table #69: started
+2025/09/02-14:25:35.960 443c Level-0 table #69: 10578 bytes OK
+2025/09/02-14:25:35.962 443c Delete type=0 #66
+2025/09/02-14:38:53.951 443c Level-0 table #71: started
+2025/09/02-14:38:53.990 443c Level-0 table #71: 10605 bytes OK
+2025/09/02-14:38:53.995 443c Delete type=0 #68
+2025/09/02-14:38:53.997 443c Compacting 4@0 + 1@1 files
+2025/09/02-14:38:54.017 443c Generated table #72@0: 247 keys, 5586 bytes
+2025/09/02-14:38:54.017 443c Compacted 4@0 + 1@1 files => 5586 bytes
+2025/09/02-14:38:54.019 443c compacted to: files[ 0 1 0 0 0 0 0 ]
+2025/09/02-14:38:54.021 443c Delete type=2 #63
+2025/09/02-14:38:54.022 443c Delete type=2 #65
+2025/09/02-14:38:54.022 443c Delete type=2 #67
+2025/09/02-14:38:54.023 443c Delete type=2 #69
+2025/09/02-14:38:54.023 443c Delete type=2 #71
+2025/09/02-14:50:02.902 443c Level-0 table #74: started
+2025/09/02-14:50:02.934 443c Level-0 table #74: 10421 bytes OK
