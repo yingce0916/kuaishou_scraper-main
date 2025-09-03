@@ -1,7 +1,7 @@
 debug_screen
-.venv
-data
+.venv/
+data/
 .idea
-.pw-store
+.pw-store/
 
-my-profile
+my-profile/
