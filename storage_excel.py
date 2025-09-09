@@ -60,7 +60,15 @@ def export_records_to_excel(records: List[Dict], out_path: str | Path):
     # ========== CORE（含 7 列概览） ==========
     core_rows = []
     for r in records or []:
-        ov = r.get("overview_struct") or {}   # 新增：scraper 映射后的 7 列字典
+        # storage_excel.py
+        # 原：
+        # ov = r.get("overview_struct") or {}
+
+        # 改：
+        ov = r.get("overview_struct")
+        if not isinstance(ov, dict):
+            ov = {}
+        # 新增：scraper 映射后的 7 列字典
         core_rows.append({
             "index_on_page": _norm_index(r),
             "detail_url": _norm_url(r),
@@ -177,16 +185,22 @@ def export_records_to_excel(records: List[Dict], out_path: str | Path):
     for r in records or []:
         url = _norm_url(r)
         idx = _norm_index(r)
-        a = r.get("audience_tags") or {}
-        all_tags = _to_list_from_any(a)  # dict/str/list 均可
-        guess = a.get("by_guess", {}) if isinstance(a, dict) else {}
+        all_tags = _to_list_from_any(r.get("audience_tags"))
+
+        # 按顺序分组：前2个/中间2个/后2个
+        def pick_group(tags, start, end):
+            group = tags[start:end]
+            if not group:
+                return "暂无数据"
+            return " | ".join(group)
+
         wide_rows.append({
             "index_on_page": idx,
             "detail_url": url,
-            "全部标签": " | ".join(all_tags),
-            "观众特征": " | ".join(guess.get("观众特征", [])) if isinstance(guess, dict) else "",
-            "观众设备": " | ".join(guess.get("观众设备", [])) if isinstance(guess, dict) else "",
-            "观众分布": " | ".join(guess.get("观众分布", [])) if isinstance(guess, dict) else "",
+            "全部标签": " | ".join(all_tags) if all_tags else "暂无数据",
+            "观众特征": pick_group(all_tags, 0, 2),
+            "观众设备": pick_group(all_tags, 2, 4),
+            "观众分布": pick_group(all_tags, 4, 6),
         })
     df_tags_wide = pd.DataFrame(wide_rows)
 

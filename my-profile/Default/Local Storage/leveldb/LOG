@@ -1,0 +1,18 @@
+2025/09/09-15:10:07.302 4324 Reusing MANIFEST D:\9999999\kuaishou_scraper-main\my-profile\Default\Local Storage\leveldb/MANIFEST-000001
+2025/09/09-15:10:07.308 4324 Recovering log #1043
+2025/09/09-15:10:07.310 4324 Reusing old log D:\9999999\kuaishou_scraper-main\my-profile\Default\Local Storage\leveldb/001043.log 
+2025/09/09-15:12:08.456 14ac Level-0 table #1047: started
+2025/09/09-15:12:08.464 14ac Level-0 table #1047: 26769 bytes OK
+2025/09/09-15:12:08.465 14ac Delete type=0 #1043
+2025/09/09-15:18:20.965 14ac Level-0 table #1049: started
+2025/09/09-15:18:20.971 14ac Level-0 table #1049: 17556 bytes OK
+2025/09/09-15:18:20.973 14ac Delete type=0 #1046
+2025/09/09-15:18:20.974 14ac Compacting 4@0 + 1@1 files
+2025/09/09-15:18:20.981 14ac Generated table #1050@0: 39 keys, 23912 bytes
+2025/09/09-15:18:20.981 14ac Compacted 4@0 + 1@1 files => 23912 bytes
+2025/09/09-15:18:20.982 14ac compacted to: files[ 0 1 0 0 0 0 0 ]
+2025/09/09-15:18:20.983 14ac Delete type=2 #1039
+2025/09/09-15:18:20.983 14ac Delete type=2 #1042
+2025/09/09-15:18:20.984 14ac Delete type=2 #1044
+2025/09/09-15:18:20.984 14ac Delete type=2 #1047
+2025/09/09-15:18:20.984 14ac Delete type=2 #1049

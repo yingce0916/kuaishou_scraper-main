@@ -13,7 +13,7 @@ async def open_detail_from_list(page: Page, index_on_page: int) -> bool:
     prev_url = page.url
     await titles.nth(index_on_page).click()
     try:
-        await page.wait_for_selector(f"{SEL['audience_tag']}, {SEL['overview_number']}", timeout=20_000)
+        await page.wait_for_selector(f"{SEL['audience_tag']}, {SEL['overview_number']}", timeout=10_000)
         await rand_wait()
         await page.screenshot(path=f"{SCREEN_DIR}/detail_open_{index_on_page}.png")
         return True
@@ -113,7 +113,7 @@ async def extract_metrics_on_panel(page: Page) -> Dict[str, str]:
 async def extract_chart_subtitles(page: Page) -> Dict[str, str]:
     await page.evaluate("window.scrollTo(0, document.body.scrollHeight * 0.85)"); await rand_wait(0.5, 1.0)
     out: Dict[str, str] = {}
-    if await wait_visible(page, SEL["chart_subtitle"], timeout=10_000):
+    if await wait_visible(page, SEL["chart_subtitle"], timeout=7_000):
         out["播放量"] = (await page.locator(SEL["chart_subtitle"]).first.inner_text()).strip()
     if await click(page, SEL["chart_tab_like"], timeout=6000):
         await rand_wait(0.3, 0.7)
@@ -145,7 +145,7 @@ async def scrape_spread_performance(page: Page) -> Dict:
 # ---- Part 3: 受众分析 ----
 async def goto_audience_tab(page: Page) -> bool:
     await click(page, SEL["tab_audience_analysis"])
-    ok = await wait_visible(page, SEL["growth_title"], timeout=15_000)
+    ok = await wait_visible(page, SEL["growth_title"], timeout=10_000)
     await page.screenshot(path=f"{SCREEN_DIR}/audience_tab_open.png")
     return ok
 
@@ -205,9 +205,9 @@ async def extract_portrait_pair(page: Page, switch_btn: Optional[str]) -> Dict[s
         await click(page, switch_btn); await rand_wait(0.3, 0.7)
     await page.evaluate("window.scrollTo(0, document.body.scrollHeight * 0.7)"); await rand_wait(0.3, 0.7)
     out = {"性别分布": "", "年龄分布": ""}
-    if await wait_visible(page, SEL["gender_desc"], timeout=8000):
+    if await wait_visible(page, SEL["gender_desc"], timeout=7000):
         out["性别分布"] = (await page.locator(SEL["gender_desc"]).first.inner_text()).strip()
-    if await wait_visible(page, SEL["age_desc"], timeout=8000):
+    if await wait_visible(page, SEL["age_desc"], timeout=7000):
         out["年龄分布"] = (await page.locator(SEL["age_desc"]).first.inner_text()).strip()
     return out
 
@@ -310,14 +310,14 @@ async def scrape_detail_full(page, index_on_page: int):
     # 5.3 传播表现（点击页签 → 30/90天 × 个人/聚星 → 指标 & 图表摘要）
     try:
         # 给一点渲染时间，避免刚切页就读空
-        await target.wait_for_timeout(600)
+        await target.wait_for_timeout(200)
         record["spread_performance"] = await scrape_spread_performance(target)
     except Exception as e:
         print(f"[详情] 传播表现抓取失败：{e}")
 
     # 5.4 受众分析（点击页签 → 30/90 天涨粉 & 画像两组文案）
     try:
-        await target.wait_for_timeout(400)
+        await target.wait_for_timeout(200)
         record["audience_analysis"] = await scrape_audience_analysis(target)
     except Exception as e:
         print(f"[详情] 受众分析抓取失败：{e}")

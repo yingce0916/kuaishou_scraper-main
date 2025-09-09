@@ -4,6 +4,7 @@ import os
 import pandas as pd
 from typing import List, Dict
 from pathlib import Path
+from datetime import datetime
 from playwright.async_api import async_playwright
 from settings import (
     HEADLESS, USER_DATA_DIR, PROXY, TIMEOUT,
@@ -97,6 +98,12 @@ async def run():
             max_pages = max(1, int(args.pages))
         print(f"👉 本次抓取：从第 {start_page} 页起，共 {max_pages} 页")
 
+
+        # —— 每次运行生成独立文件名 ——
+        out_base = Path(OUT_XLSX)
+        ts = datetime.now().strftime("%Y%m%d_%H%M%S")
+        OUT_XLSX_TS = out_base.with_name(f"{out_base.stem}_{ts}{out_base.suffix}")
+
         # 3) 列表翻页 & 采集详情
 
 
@@ -125,34 +132,24 @@ async def run():
 
             page_counter += 1
 
-            # ② 分批落盘：每跑完 2 页就写一次 Excel，避免中途崩溃丢数据
+            # ② 分批落盘：每跑完 2 页就写一次 Excel（写入带时间戳的新文件）
             if page_counter % 2 == 0:
                 try:
-                    _merge_and_write(all_records, OUT_XLSX)
-                    print(f"⏺ 已阶段落盘（前 {page_counter} 页）：{OUT_XLSX}")
+                    _merge_and_write(all_records, str(OUT_XLSX_TS))
+                    print(f"⏺ 已阶段落盘（前 {page_counter} 页）：{OUT_XLSX_TS}")
                 except Exception as e:
                     print(f"阶段落盘失败：{e}")
 
-        # 循环结束后做一次最终落盘（合并旧表）
-        df_new = pd.DataFrame(all_records)
+        # 循环结束后做一次最终落盘 —— 写入本次运行的时间戳文件
+        try:
+            _merge_and_write(all_records, str(OUT_XLSX_TS))
+            print(f"已写入：{OUT_XLSX_TS}")
+        except Exception as e:
+            print(f"最终落盘失败（直接覆盖兜底到时间戳文件）：{e}")
+            export_records_to_excel(all_records, str(OUT_XLSX_TS))
+            print(f"已覆盖写入：{OUT_XLSX_TS}")
 
-        if os.path.exists(OUT_XLSX):
-            try:
-                df_old = pd.read_excel(OUT_XLSX)
-                # 按 detail_url 去重；如果没有该列，则全量去重
-                key = "detail_url" if "detail_url" in df_new.columns else None
-                if key:
-                    df_merged = pd.concat([df_old, df_new], ignore_index=True) \
-                        .drop_duplicates(subset=[key], keep="first")
-                else:
-                    df_merged = pd.concat([df_old, df_new], ignore_index=True).drop_duplicates()
-                export_records_to_excel(df_merged.to_dict(orient="records"), OUT_XLSX)
-            except Exception as e:
-                print(f"合并旧表失败，直接覆盖：{e}")
-                export_records_to_excel(all_records, OUT_XLSX)
-        else:
-            _merge_and_write(all_records, OUT_XLSX)
-            print(f"已写入：{OUT_XLSX}")
+
 
         await browser.close()
 

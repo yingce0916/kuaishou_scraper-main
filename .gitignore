@@ -1,7 +1,9 @@
-debug_screen
+debug_screens/
 .venv/
 data/
 .idea
 .pw-store/
 
 my-profile/my-profile/Default/Cache/Cache_Data/data_3
+__pycache__/
+*.pyc
